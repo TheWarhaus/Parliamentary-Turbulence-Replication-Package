@@ -19,6 +19,8 @@ gen poland = (country_name == "Poland")
 gen slovakia = (country_name == "Slovakia")
 gen hungary = (country_name == "Hungary")
 
+gen gal_tan_lag = gal_tan - 1
+
 correlate spectrum_num gal_tan
 
 * MULTINOMIAL REGRESSION
@@ -37,10 +39,10 @@ margins, dydx(*) predict(outcome(3))
 margins, dydx(*) predict(outcome(4))
 margins, dydx(*) predict(outcome(5))
 
-regress denialist c.gal_tan##i.Term gender_num newcomer_num Tenure i.country_id, vce(robust)
-regress fatalistic c.gal_tan##i.Term gender_num newcomer_num Tenure i.country_id, vce(robust)
-regress s_o_passive c.gal_tan##i.Term gender_num newcomer_num Tenure i.country_id, vce(robust)
-regress s_o_proactive c.gal_tan##i.Term gender_num newcomer_num Tenure i.country_id, vce(robust)
+regress denialist c.gal_tan_lag##i.Term gender_num newcomer_num Tenure i.country_id, vce(robust)
+regress fatalistic c.gal_tan_lag##i.Term gender_num newcomer_num Tenure i.country_id, vce(robust)
+regress s_o_passive c.gal_tan_lag##i.Term gender_num newcomer_num Tenure i.country_id, vce(robust)
+regress s_o_proactive c.gal_tan_lag##i.Term gender_num newcomer_num Tenure i.country_id, vce(robust)
 
 mlogit framing_num gender_num newcomer_num Tenure log_GDP_pc_std log_emissions_pc_std renewable_share_std eurobar_climate_problem_std v4_d nordic_d pigs_d i.epg_id i.Term, base(5) rrr vce(robust)
 margins, dydx(*) predict(outcome(1))
@@ -49,10 +51,10 @@ margins, dydx(*) predict(outcome(3))
 margins, dydx(*) predict(outcome(4))
 margins, dydx(*) predict(outcome(5))
 
-regress denialist log_GDP_pc_std log_emissions_pc_std renewable_share_std eurobar_climate_problem_std c.gal_tan##v4_d c.gal_tan##nordic_d c.gal_tan##pigs_d gender_num newcomer_num Tenure i.epg_id i.Term, vce(robust)
-regress fatalistic log_GDP_pc_std log_emissions_pc_std renewable_share_std eurobar_climate_problem_std c.gal_tan##v4_d c.gal_tan##nordic_d c.gal_tan##pigs_d gender_num newcomer_num Tenure i.epg_id i.Term, vce(robust)
-regress s_o_passive log_GDP_pc_std log_emissions_pc_std renewable_share_std eurobar_climate_problem_std c.gal_tan##v4_d c.gal_tan##nordic_d c.gal_tan##pigs_d gender_num newcomer_num Tenure i.epg_id i.Term, vce(robust)
-regress s_o_proactive log_GDP_pc_std log_emissions_pc_std renewable_share_std eurobar_climate_problem_std c.gal_tan##v4_d c.gal_tan##nordic_d c.gal_tan##pigs_d gender_num newcomer_num Tenure i.epg_id i.Term, vce(robust)
+regress denialist log_GDP_pc_std log_emissions_pc_std renewable_share_std eurobar_climate_problem_std c.gal_tan_lag##v4_d c.gal_tan_lag##nordic_d c.gal_tan_lag##pigs_d gender_num newcomer_num Tenure i.epg_id i.Term, vce(robust)
+regress fatalistic log_GDP_pc_std log_emissions_pc_std renewable_share_std eurobar_climate_problem_std c.gal_tan_lag##v4_d c.gal_tan_lag##nordic_d c.gal_tan_lag##pigs_d gender_num newcomer_num Tenure i.epg_id i.Term, vce(robust)
+regress s_o_passive log_GDP_pc_std log_emissions_pc_std renewable_share_std eurobar_climate_problem_std c.gal_tan_lag##v4_d c.gal_tan_lag##nordic_d c.gal_tan_lag##pigs_d gender_num newcomer_num Tenure i.epg_id i.Term, vce(robust)
+regress s_o_proactive log_GDP_pc_std log_emissions_pc_std renewable_share_std eurobar_climate_problem_std c.gal_tan_lag##v4_d c.gal_tan_lag##nordic_d c.gal_tan_lag##pigs_d gender_num newcomer_num Tenure i.epg_id i.Term, vce(robust)
 
 * COUNTRY DETAILS
 
@@ -72,7 +74,7 @@ margins, dydx(*)
 logistic vote_against gal_tan gender_num newcomer_num Tenure i.Term i.country_id, vce(robust)
 margins, dydx(*)
 
-regress vote_against c.gal_tan##i.Term gender_num newcomer_num Tenure i.country_id, vce(robust)
+regress vote_against c.gal_tan_lag##i.Term gender_num newcomer_num Tenure i.country_id, vce(robust)
 
 **
 
@@ -101,6 +103,8 @@ gen poland = (country_name == "Poland")
 gen slovakia = (country_name == "Slovakia")
 gen hungary = (country_name == "Hungary")
 
+gen gal_tan_lag = gal_tan - 1
+
 ****
 
 logistic vote_against gender_num i.Year i.country_id i epg_id, vce(robust)
@@ -122,9 +126,9 @@ margins, dydx(*)
 logistic vote_against gender_num log_GDP_pc_std eurobar_climate_problem_std log_emissions_pc_std renewable_share_std czechia poland slovakia hungary i.Year i.epg_id, vce(robust)
 margins, dydx(*)
 
-regress vote_against log_GDP_pc_std eurobar_climate_problem_std log_emissions_pc_std renewable_share_std c.gal_tan##v4_d c.gal_tan##nordic_d c.gal_tan##pigs_d i.Year##v4_d i.Year##nordic_d i.Year##pigs_d gender_num i.epg_id, vce(robust)
+regress vote_against log_GDP_pc_std eurobar_climate_problem_std log_emissions_pc_std renewable_share_std c.gal_tan_lag##v4_d c.gal_tan_lag##nordic_d c.gal_tan_lag##pigs_d i.Year##v4_d i.Year##nordic_d i.Year##pigs_d gender_num i.epg_id, vce(robust)
 
-regress vote_against log_GDP_pc_std log_emissions_pc_std renewable_share_std c.gal_tan##v4_d c.gal_tan##nordic_d c.gal_tan##pigs_d i.Year##v4_d i.Year##nordic_d i.Year##pigs_d gender_num i.epg_id, vce(robust)
+regress vote_against log_GDP_pc_std log_emissions_pc_std renewable_share_std c.gal_tan_lag##v4_d c.gal_tan_lag##nordic_d c.gal_tan_lag##pigs_d i.Year##v4_d i.Year##nordic_d i.Year##pigs_d gender_num i.epg_id, vce(robust)
 margins Year, dydx(v4_d)
 margins Year, dydx(nordic_d)
 margins Year, dydx(pigs_d)
@@ -157,6 +161,8 @@ gen poland = (country_name == "Poland")
 gen slovakia = (country_name == "Slovakia")
 gen hungary = (country_name == "Hungary")
 
+gen gal_tan_lag = gal_tan - 1
+
 correlate spectrum_num gal_tan
 
 * LOGISTIC REGRESSION
@@ -168,7 +174,7 @@ margins, dydx(*)
 logistic against_only gal_tan gender_num newcomer_num Tenure i.Term i.country_id, vce(robust)
 margins, dydx(*)
 
-regress against_only c.gal_tan##i.Term gender_num newcomer_num Tenure i.country_id, vce(robust)
+regress against_only c.gal_tan_lag##i.Term gender_num newcomer_num Tenure i.country_id, vce(robust)
 
 **
 
@@ -199,6 +205,8 @@ gen hungary = (country_name == "Hungary")
 
 gen against_only = (vote_outcome == 2)
 
+gen gal_tan_lag = gal_tan - 1
+
 ****
 
 logistic against_only gender_num i.Year i.country_id i epg_id, vce(robust)
@@ -209,8 +217,8 @@ margins, dydx(*)
 logistic against_only gal_tan gender_num i.Year i.country_id, vce(robust)
 margins, dydx(*)
 
-regress against_only c.gal_tan##i.Year gender_num i.country_id, vce(robust)
-margins Year, dydx(gal_tan)
+regress against_only c.gal_tan_lag##i.Year gender_num i.country_id, vce(robust)
+margins Year, dydx(gal_tan_lag)
 
 logistic against_only gender_num log_GDP_pc_std eurobar_climate_problem_std log_emissions_pc_std renewable_share_std czechia poland slovakia hungary i.Year i.epg_id, vce(robust)
 margins, dydx(*)
@@ -220,9 +228,9 @@ margins, dydx(*)
 logistic against_only gender_num log_GDP_pc_std eurobar_climate_problem_std log_emissions_pc_std renewable_share_std v4_d nordic_d pigs_d i.Year i.epg_id, vce(robust)
 margins, dydx(*)
 
-regress against_only log_GDP_pc_std eurobar_climate_problem_std log_emissions_pc_std renewable_share_std c.gal_tan##v4_d c.gal_tan##nordic_d c.gal_tan##pigs_d i.Year##v4_d i.Year##nordic_d i.Year##pigs_d gender_num i.epg_id, vce(robust)
+regress against_only log_GDP_pc_std eurobar_climate_problem_std log_emissions_pc_std renewable_share_std c.gal_tan_lag##v4_d c.gal_tan_lag##nordic_d c.gal_tan_lag##pigs_d i.Year##v4_d i.Year##nordic_d i.Year##pigs_d gender_num i.epg_id, vce(robust)
 
-regress against_only log_GDP_pc_std log_emissions_pc_std renewable_share_std c.gal_tan##v4_d c.gal_tan##nordic_d c.gal_tan##pigs_d i.Year##v4_d i.Year##nordic_d i.Year##pigs_d gender_num i.epg_id, vce(robust)
+regress against_only log_GDP_pc_std log_emissions_pc_std renewable_share_std c.gal_tan_lag##v4_d c.gal_tan_lag##nordic_d c.gal_tan_lag##pigs_d i.Year##v4_d i.Year##nordic_d i.Year##pigs_d gender_num i.epg_id, vce(robust)
 margins Year, dydx(v4_d)
 margins Year, dydx(nordic_d)
 margins Year, dydx(pigs_d)
